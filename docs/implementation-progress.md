@@ -187,3 +187,8 @@ This log tracks implementation against [the extraction plan](electrophysiology-e
 - Changed this standalone repository's `.npmrc` to public npm and switched all 204 third-party lockfile tarball URLs to `registry.npmjs.org`. The three first-party packages remain local npm workspaces. Removed obsolete restricted-install instructions and host references from current documentation and scripts.
 - Added a `prebuild` check that verifies the public lockfile host and local workspace links. The check passed, as did the full test suite, typecheck and `NITRO_PRESET=vercel npm run build`; the latter generated the Vercel Node 22 function and static assets.
 - Public npm DNS lookup still fails on this machine, including outside the default sandbox. A clean public-network `npm ci` and a live Vercel deployment have not been verified. The deployment [guide](vercel-deployment.md) records the release steps and the record-level PTB-XL artifact that ships with the site.
+
+## 2026-12-23 — Vercel install feedback
+
+- Vercel cloned commit `3e7a952` and installed 148 packages successfully, then stopped in `prebuild` because the registry check expected the runtime `.npmrc` to match the committed file exactly. This was a false failure after installation, not a package resolution failure.
+- The prebuild check now verifies all HTTPS lockfile URLs and the three local workspace links without reading `.npmrc`. The checked-in file still selects public npm. A new Vercel run is required to confirm the full build and routes.
