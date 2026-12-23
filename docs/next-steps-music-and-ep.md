@@ -50,8 +50,8 @@ Secure authorized patient-level LGE-CMR, measured ECG/EGM, clinical covariates, 
 
 - Keep `packages/core` and `packages/react` generic and independent of biodigital-cmr. Provide versioned input/output contracts and adapters for MUSIC, PTB-XL and EMIDEC; do not put dataset-specific clinical interpretations into the EP engine.
 - Keep the biodigital-cmr consumer on its pinned EP package tarballs and test existing dashboard behavior when updating them. The two repositories build independently.
-- Maintain the public npm lockfile. Confirm a clean `npm ci` and Vercel build without registry credentials. A live deployment has not occurred.
-- Keep raw datasets, MUSIC person-level metadata, local pilot manifests and EMIDEC case CSVs Git-ignored. Expose only attributed, minimized aggregate data in the deployed app. Add a public artifact manifest with source hashes, schema versions and reproduction commands for each result.
+- Maintain the public npm lockfile. Vercel has completed a deployment without registry credentials; fresh local `npm ci` and browser interaction checks remain open.
+- Keep raw datasets, MUSIC person-level metadata, local pilot manifests and EMIDEC case CSVs Git-ignored. The deployed PTB-XL explorer currently serves a minimized, record-level JSON artifact alongside aggregates; review its fields and provider terms before each public release. Add a public artifact manifest with source hashes, schema versions and reproduction commands for each result.
 - Perform browser accessibility, small-screen and local-import checks when browser tooling is available; prior automated build/HTTP checks do not establish visual usability.
 
 ## Suggested paper order

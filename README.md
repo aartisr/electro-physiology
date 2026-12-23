@@ -1,41 +1,82 @@
 # Electro Physiology
 
-An independent [TanStack Start](https://tanstack.com/start/latest) research app and reusable electrophysiology packages. `packages/core` contains the simulation and validation API. `packages/react` contains the interactive lab and its compiled CSS. `packages/research-theme` contains the shared Paper, Night and host-inherited theme contract. The app consumes the same packages intended for downstream hosts. Nitro v3 provides the Vercel server build.
+**Research software for following the evidence from an ECG measurement to a tissue model to an observed outcome.** The current sources describe different groups of people. This project makes that separation visible instead of presenting a simulated mechanism as a prediction for a patient.
 
-## Local development
+The scientific question is whether electrical measurements and a model of injured heart tissue can add useful information about later clinical events **when all three are measured in the same people**. The datasets used here do not yet support that linked test. The app and reusable packages provide tools, exploratory results, and a reproducible path toward it. They are not a diagnostic device, a treatment planner, or a validated prognosis model.
 
-Use Node 22.22 or newer within the 22.x line. The project `.npmrc` uses the public npm registry. The three `@aartisr` packages are local workspaces in this repository; they do not need to be published for this app to build.
-The root package's `"private": true` prevents accidental publication of the app as an npm package; it does not limit the visibility of the Vercel site or Git repository.
+## Explore the evidence
+
+| View | What is shown | What it cannot establish |
+| --- | --- | --- |
+| [ECG records](https://electro-physiology.vercel.app/) | A curated snapshot of 21,799 recordings from 18,869 pseudonymized people in [PTB-XL 1.0.3](https://physionet.org/content/ptb-xl/1.0.3/), with selected automated measurements from [PTB-XL+ 1.0.1](https://physionet.org/content/ptb-xl-plus/1.0.1/). Original waveforms can be opened from local files. | The annotations describe the ECG at recording time; this source does not tell us what happened to these people later. |
+| [MUSIC outcomes](https://electro-physiology.vercel.app/music) | Audited aggregate counts from 992 [MUSIC 1.0.1](https://physionet.org/content/music-sudden-cardiac-death/1.0.1/) metadata rows. An optional, ignored ten-case file can show measurements and follow-up from the **same MUSIC person** in the browser. | The displayed strata are descriptive. Event-time and censoring semantics need review before survival analysis. MUSIC contains no matching EMIDEC MRI. |
+| [EMIDEC MRI cases](https://electro-physiology.vercel.app/emidec) | Locally generated results from 100 [EMIDEC](https://www.emidec.com/dataset) training masks, with observed segmentation quantities distinguished from modeled activation. | The modeled response is not a measured arrhythmia or outcome, and the cases cannot be joined to PTB-XL or MUSIC people. |
+| [Simulation lab](https://electro-physiology.vercel.app/lab) | An interactive electrophysiology model for testing assumptions and interventions. | Its outputs are hypotheses about the model, not findings about a person. |
+
+Start with the [guided evidence journey](https://electro-physiology.vercel.app/journey) for the question, the source behind each view, and the next step. The same routes work locally after installation.
+
+## Results that can be checked today
+
+- **ECG annotation baseline:** A six-feature logistic model evaluated on 821 patient-disjoint PTB-XL fold-10 cases has AUC **0.795** (400-resample patient bootstrap interval **0.761–0.829**) for the selected MI-versus-NORM *recording annotation*. Study choices were refined after examining this dataset, including fold-10 summaries. This is **exploratory internal evaluation**, not external validation, future-event prediction, or clinical utility. The [artifact](public/research/ptbxl-diagnostic-baseline.json) records the 8,271-patient analysis flow, features, splits, calibration, and ablations; the [methods](docs/patient-centered-research.md) explain the caveats.
+- **A useful negative check:** In a separate unadjusted comparison, median QRS width differs by **+4 ms** between selected MI and NORM groups overall, but by **0 ms** in fold 10. That weakens a simple stable-effect interpretation. Selection rules, counts, and uncertainty are in the [PTB-XL summary](public/research/ptbxl-summary.json) and [methods](docs/patient-centered-research.md).
+- **Observed MUSIC outcomes:** The [metadata audit](docs/artifacts/music-metadata-feasibility.json) reconciles 992 rows to 94 coded sudden cardiac deaths, 111 pump-failure deaths, and 61 non-cardiac deaths, alongside transplant and loss-to-follow-up exits. A cause code of `0` is **not** a clean survivor denominator. No event rate or individual risk estimate is calculated here. The [next-steps plan](docs/next-steps-music-and-ep.md) identifies the unresolved follow-up-time question.
+- **Modeled MRI response:** The current [EMIDEC v3 aggregate](docs/artifacts/ep-emidec-benchmark-v3-summary.json) processes 100 locally available training masks and explicitly tracks cells that lose activation reachability. It leaves a paired timing comparison undefined when there are no jointly reached reference cells. This corrects a misleading comparison in the retained [historical artifacts](docs/artifacts/README.md), but has **not** been checked against an independent solver or clinical outcomes.
+
+There is **no verified identity link** across PTB-XL, EMIDEC, and MUSIC. Ten selected examples illustrate the workflow; they cannot substitute for a full-cohort study or create a synthetic same-patient record. See the [case-study boundary](docs/same-patient-case-study.md) and [publication research program](docs/publication-research-program.md).
+
+## Run the app
+
+Use Node **22.22 or later within the 22.x line** and npm. The three `@aartisr` packages are local workspaces; third-party dependencies resolve from public npm. The root package is marked `private` to prevent accidental npm publication of the app, which does not restrict the public site.
 
 ```sh
 nvm use
-npm install
+npm ci
 npm run dev
 ```
 
-Open <http://localhost:3000> for the real PTB-XL patient-record explorer. Begin at `/journey` for the [guided research story](docs/research-user-journey.md) connecting the separate evidence sources and their limits. `/music` shows the source-audited MUSIC heart-failure cohort and can read the ignored ten-case manifest locally in the browser; `/emidec` reads your generated MRI case CSV locally. The simulation lab is optional. Run `npm test`, `npm run typecheck`, and `npm run build` before deploying. The first `dev` or `build` run generates `src/routeTree.gen.ts` from the files in `src/routes`.
+Open <http://localhost:3000>. The committed research summaries and PTB-XL record snapshot work without downloading the raw datasets. Local waveform and MRI case inspection require their respective source files.
 
-The root npm workspace builds the theme, core and React packages before the app. Package consumers import `@aartisr/ep-core` for calculations, `@aartisr/ep-react` plus `@aartisr/ep-react/styles.css` for the lab, and `@aartisr/research-theme/styles.css` for a shared host-controlled palette. See the [five-site theme review and host integration contract](docs/research-theme-system.md). Version `v0.1.0` is available as three compiled archives in the [GitHub release](https://github.com/aartisr/electro-physiology/releases/tag/v0.1.0); no npm registry publication is required. Host projects can vendor those exact archives and pin their hashes.
-
-## Research inputs
-
-The full local EMIDEC training copy and PTB-XL/PTB-XL+ releases stay in Git-ignored `data/`; see [dataset sources, licenses, checksums, and layout](docs/datasets.md). Use the default local directories or override them when running full benchmarks:
+Run the source and deployment checks:
 
 ```sh
-EMIDEC_DIR=/path/to/emidec npm run benchmark:ep-emidec
-PTBXL_DIR=/path/to/ptb-xl/1.0.3 PTBXL_PLUS_DIR=/path/to/ptb-xl-plus/1.0.1 npm run benchmark:ep-ptbxl
+npm run verify:public-deploy
+npm test
+npm run typecheck
+NITRO_PRESET=vercel npm run build
 ```
 
-The historical v2 aggregates in `docs/artifacts` were generated in BD-CMR and were reproduced byte for byte before the research-method correction. The current EMIDEC v3 aggregate is stored separately there: it accounts for lost activation reachability and explicitly leaves some timing comparisons undefined. Case-level EMIDEC output and new benchmark runs stay in ignored `artifacts/generated` by default. Set `EP_ARTIFACT_DIR` to choose another local output location. The openCARP runner is a template; an external openCARP run has not been completed here.
+The [Vercel deployment guide](docs/vercel-deployment.md) records the current build and route checks. A successful deployment confirms software delivery, not scientific or clinical validity.
 
-The committed, attributed PTB-XL explorer snapshot can be regenerated with `npm run research:snapshot` from the verified local data. Run `npm run research:diagnostic-baseline` afterward to reproduce the patient-separated MI-versus-NORM annotation baseline. See [selection rules, findings, calibration, limits, and the prognosis research plan](docs/patient-centered-research.md).
+## Reproduce with authorized source data
 
-For a small, local-only walkthrough, `npm run research:music-audit` audits the already downloaded ~301 KB MUSIC metadata and `npm run research:pilot` deterministically selects ten illustrative cases from each of EMIDEC, PTB-XL and MUSIC. The three cohorts are unrelated; the [pilot and paper guide](docs/ten-patient-pilot-and-paper.md) explains the demo, permitted claims and the full-cohort analyses needed for a paper. The [MUSIC next-steps plan](docs/next-steps-music-and-ep.md) records the outcome-code and follow-up-time questions that must be resolved before survival analysis or risk prediction.
+Raw [PTB-XL, PTB-XL+, and EMIDEC](docs/datasets.md) files belong in Git-ignored `data/`. EMIDEC requires personal registration and permits non-commercial scientific research under its stated terms. The MUSIC person-level source, ten-case pilot manifest, and EMIDEC per-case outputs also remain ignored. The derived, record-level PTB-XL explorer snapshot is public, as described below. Obtain each dataset from its provider and observe its license and citation requirements.
 
-## Deploy to Vercel
+```sh
+npm run research:snapshot
+npm run research:diagnostic-baseline
+npm run research:music-audit
+npm run benchmark:ep-emidec
+npm run benchmark:ep-ptbxl
+```
 
-Import this repository as a Vercel project. The committed `vercel.json` selects the TanStack Start framework preset. Nitro builds the server for Vercel Functions. Set the project root to the repository root, the Node version to 22.x, and use the standard `npm run build` command. Dependencies install from the public npm registry; no package registry credentials are needed. Raw datasets remain in Git-ignored `data/` and are not required for the deployment. The committed `public/research/ptbxl-records.json` is a minimized, record-level research artifact served by the site.
+The PTB-XL commands update `public/research/` outputs; review the resulting record-level artifact before publishing it. New EMIDEC case-level outputs default to ignored `artifacts/generated/`. The [dataset guide](docs/datasets.md) gives paths and source hashes; the [artifact index](docs/artifacts/README.md) distinguishes current results from historical ones. The openCARP runner is a template: an independent reference-solver comparison has **not** been completed. The [reproducibility checklist](docs/ep-reproducibility-checklist.md) lists the remaining checks before a software or methods paper.
 
-Run `npm ci`, `npm run verify:public-deploy`, `npm test`, `npm run typecheck`, and `NITRO_PRESET=vercel npm run build` before release. The build runs the public-dependency check automatically. See [deployment checks and data scope](docs/vercel-deployment.md).
+## Software reuse and independent releases
 
-The application has its own package manifests, source tree, configuration, and Git repository. It has no runtime or build dependency on another local project. See [the extraction plan](docs/electrophysiology-extraction-plan.md) and [implementation progress](docs/implementation-progress.md).
+| Workspace | Role |
+| --- | --- |
+| [`packages/core`](packages/core) | DOM-free simulation, adapters, and research methods |
+| [`packages/react`](packages/react) | Interactive lab, monitoring canvas, and compiled CSS |
+| [`packages/research-theme`](packages/research-theme) | Paper, Night, and host-inherited research theme tokens |
+
+The standalone TanStack Start app consumes these same workspaces. The [v0.1.0 release](https://github.com/aartisr/electro-physiology/releases/tag/v0.1.0) contains three compiled package archives with no raw datasets. A host can vendor the archives and pin their hashes; biodigital-cmr does so without importing this repository or calling this website. Package distribution and site deployment are independent. The [theme contract](docs/research-theme-system.md) explains how a host passes its selected theme.
+
+## Public data and research limits
+
+The deployed app serves a **4.3 MB, record-level** PTB-XL JSON snapshot containing pseudonymized patient IDs, age bands, sex, diagnostic classes, and selected automated measurements. It excludes raw waveforms, names, exact ages, dates, and reports. Pseudonymization alone does not prove zero re-identification risk; the published fields and provider terms still deserve review. Aggregate MUSIC results are bundled, while its person-level files and EMIDEC case files are selected locally in the browser rather than uploaded.
+
+The next defensible steps are to resolve MUSIC event-time and censoring definitions, independently verify the EP solver, and obtain an authorized cohort with ECG, CMR, treatments, and dated outcomes for the **same people**. A prespecified analysis, independent evaluation, clinical and statistical review, and appropriate governance would be needed before a patient-specific claim. The [research plan](docs/next-steps-music-and-ep.md) gives completion criteria; the current repository has no accepted paper or clinical validation to claim.
+
+## Attribution and license
+
+Code is [Apache 2.0](LICENSE). Source data retain their own terms: [PTB-XL](https://physionet.org/content/ptb-xl/1.0.3/), [PTB-XL+](https://physionet.org/content/ptb-xl-plus/1.0.1/), [MUSIC](https://physionet.org/content/music-sudden-cardiac-death/1.0.1/), and [EMIDEC](https://www.emidec.com/dataset). Cite the dataset versions and their original publications when using their data or derived results. The [source catalog](docs/research-data-source-catalog.md) records access and citation details.

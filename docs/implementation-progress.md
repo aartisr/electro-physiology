@@ -198,3 +198,9 @@ This log tracks implementation against [the extraction plan](electrophysiology-e
 
 - Created the `v0.1.0` tag at `31eed1d01f9ca1fdf112b28fecab525241d57d05` and attached the compiled core, React and research-theme npm archives to a GitHub release. Repacking that source produced byte-identical archives to those already vendored in BD-CMR; downloading the release assets confirmed the same three SHA-256 hashes.
 - BD-CMR now records `v0.1.0` and the tag commit in its vendor manifest, with no upstream Git URL in its package declarations or vendor metadata. Its release-integrity check, TypeScript check and 147 automated tests pass. No source import, Git dependency, registry publication or website runtime dependency is involved.
+
+## 2026-12-23 — Evidence-first repository README
+
+- Replaced the scaffold-oriented README with a research entry point: each public route now has an explicit source and inference boundary, and every quantitative result links to its committed artifact and methods.
+- The README names the exploratory nature of the PTB-XL annotation baseline, the null fold-10 QRS comparison, MUSIC outcome-code and event-time limits, EMIDEC model-only status, and the absence of any verified cross-dataset patient link. It separates reproducible software checks from independent scientific validation and describes exactly which record-level data are public.
+- Updated linked checklist and next-step wording that still described the release or deployment as pending, or the deployed site as aggregate-only.

@@ -6,7 +6,7 @@ This checklist describes **this repository as verified on 2026-12-23**. The olde
 
 - [x] Independent TanStack app and reusable `@aartisr/ep-core` and `@aartisr/ep-react` packages build with Node 22.22; the lockfile now points to public npm.
 - [x] `npm test`, `npm run typecheck`, and `NITRO_PRESET=vercel npm run build` pass locally.
-- [x] `npm run benchmark:ep-emidec` processes all 100 locally available EMIDEC training masks. Per-case data stays Git-ignored. The generated summary matches the historical source artifact byte for byte.
+- [x] `npm run benchmark:ep-emidec` processes all 100 locally available EMIDEC training masks. Per-case data stays Git-ignored. The current v3 summary records reachability-aware comparisons and intentionally differs from the retained historical v2 artifact.
 - [x] `npm run benchmark:ep-ptbxl` processes the local PTB-XL/PTB-XL+ releases. Both releases passed their provider SHA-256 manifests. Aggregate results match the historical source artifact byte for byte.
 - [x] `npm run research:snapshot` creates an attributed patient-record snapshot; `npm run research:diagnostic-baseline` creates a patient-separated exploratory annotation baseline with a documented selection flow, calibration table, and paired comparison against demographics.
 - [x] The methods disclose negative/null results, analyst flexibility, single-source evaluation, and the absence of prognosis labels.
@@ -27,4 +27,4 @@ This checklist describes **this repository as verified on 2026-12-23**. The olde
 - [ ] Conduct domain review with an electrophysiologist, imaging physicist, and biostatistician; retain their critical findings and revisions.
 - [ ] Report selection, missingness, uncertainty, calibration, subgroup errors, negative results, and all deviations from protocol. Use [STROBE](https://www.strobe-statement.org/) for observational reporting and [TRIPOD+AI](https://www.bmj.com/content/385/bmj-2023-078378) when reporting a diagnostic or prognostic prediction model.
 
-No journal acceptance, clinical validation, external solver agreement, public release, DOI, or live Vercel deployment is claimed by this checklist.
+The v0.1.0 package release and live Vercel deployment establish software distribution only. No journal acceptance, clinical validation, external solver agreement, or software DOI is claimed by this checklist.
