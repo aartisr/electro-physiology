@@ -1,0 +1,16 @@
+{
+  "name": "@aartisr/ep-core",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "files": ["dist", "README.md", "LICENSE"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./research": { "types": "./dist/research.d.ts", "import": "./dist/research.js" }
+  },
+  "scripts": {
+    "build": "esbuild src/index.ts src/research.ts --bundle --format=esm --platform=neutral --target=es2022 --outdir=dist --packages=external && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

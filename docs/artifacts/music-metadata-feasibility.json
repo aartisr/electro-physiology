@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "music-metadata-feasibility/v2",
+  "source": "PhysioNet MUSIC 1.0.1 subject-info.csv",
+  "sourceSha256": "dae6975035fbc38e36bb57305021b31205f62e4e7af4b213cceeb781367fdd45",
+  "license": "Open Data Commons Open Database License 1.0",
+  "sourcePatients": 992,
+  "sourceOutcomeCodes": {
+    "participants": 992,
+    "noDeathCauseCode0": 726,
+    "nonCardiacDeathCode1": 61,
+    "suddenCardiacDeathCode3": 94,
+    "pumpFailureDeathCodes6Or7": 111
+  },
+  "sourceStudyExitCodes": {
+    "blank": 695,
+    "lostToFollowUpCode1": 11,
+    "transplantCode2": 20,
+    "deathCode3": 266
+  },
+  "followUpFieldPresent": 992,
+  "baselineMedians": {
+    "ageYears": 67.0,
+    "qrsMs": 120.0,
+    "lvefPct": 35.0
+  },
+  "baselineCompleteRule": "Holter and high-resolution ECG present; age 18-100, QRS duration 40-250 ms, LVEF 5-85%; no outcome used for selection.",
+  "baselineCompletePatients": 684,
+  "baselineCompleteOutcomeCodes": {
+    "participants": 684,
+    "noDeathCauseCode0": 482,
+    "nonCardiacDeathCode1": 51,
+    "suddenCardiacDeathCode3": 70,
+    "pumpFailureDeathCodes6Or7": 81
+  },
+  "exploratoryBaselineStrata": {
+    "method": "Post-hoc descriptive baseline groups; no time-at-risk adjustment, risk percentage, causal interpretation, or model fitting.",
+    "qrs": {
+      "under120ms": {
+        "participants": 493,
+        "noDeathCauseCode0": 381,
+        "nonCardiacDeathCode1": 31,
+        "suddenCardiacDeathCode3": 39,
+        "pumpFailureDeathCodes6Or7": 42
+      },
+      "atLeast120ms": {
+        "participants": 499,
+        "noDeathCauseCode0": 345,
+        "nonCardiacDeathCode1": 30,
+        "suddenCardiacDeathCode3": 55,
+        "pumpFailureDeathCodes6Or7": 69
+      }
+    },
+    "lvef": {
+      "under35pct": {
+        "participants": 455,
+        "noDeathCauseCode0": 302,
+        "nonCardiacDeathCode1": 31,
+        "suddenCardiacDeathCode3": 56,
+        "pumpFailureDeathCodes6Or7": 66
+      },
+      "atLeast35pct": {
+        "participants": 534,
+        "noDeathCauseCode0": 422,
+        "nonCardiacDeathCode1": 29,
+        "suddenCardiacDeathCode3": 38,
+        "pumpFailureDeathCodes6Or7": 45
+      },
+      "missing": {
+        "participants": 3,
+        "outcomesSuppressed": true
+      }
+    },
+    "joint": {
+      "qrsUnder120_lvefUnder35": {
+        "participants": 171,
+        "noDeathCauseCode0": 114,
+        "nonCardiacDeathCode1": 13,
+        "suddenCardiacDeathCode3": 24,
+        "pumpFailureDeathCodes6Or7": 20
+      },
+      "qrsUnder120_lvefAtLeast35": {
+        "participants": 320,
+        "noDeathCauseCode0": 266,
+        "nonCardiacDeathCode1": 17,
+        "suddenCardiacDeathCode3": 15,
+        "pumpFailureDeathCodes6Or7": 22
+      },
+      "qrsAtLeast120_lvefUnder35": {
+        "participants": 284,
+        "noDeathCauseCode0": 188,
+        "nonCardiacDeathCode1": 18,
+        "suddenCardiacDeathCode3": 32,
+        "pumpFailureDeathCodes6Or7": 46
+      },
+      "qrsAtLeast120_lvefAtLeast35": {
+        "participants": 214,
+        "noDeathCauseCode0": 156,
+        "nonCardiacDeathCode1": 12,
+        "suddenCardiacDeathCode3": 23,
+        "pumpFailureDeathCodes6Or7": 23
+      }
+    }
+  },
+  "missingOrUnavailableCounts": {
+    "ageMaskedMissingOrNonnumeric": 1,
+    "qrs": 0,
+    "lvef": 3,
+    "noHolter": 56,
+    "noHighResolutionEcg": 305
+  },
+  "limits": "Descriptive feasibility only. Cause code 0 includes people lost to follow-up or transplanted, so it is not a survivor count; event time/censoring definitions still require audit. Baseline strata are post-hoc, unadjusted counts with different follow-up times and competing events. No model fitted, no patient-level data published, no claim of discrimination, calibration, causal effect or clinical utility. ECG waveforms not downloaded; no CMR in MUSIC."
+}

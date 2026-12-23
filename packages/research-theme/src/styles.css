@@ -1,0 +1,113 @@
+/* Semantic research tokens. A host may override any --research-* value on its root. */
+:root,
+[data-research-theme='paper'] {
+  color-scheme: light;
+  --research-canvas: #f4f7f7;
+  --research-surface: #ffffff;
+  --research-surface-soft: #eaf3f1;
+  --research-ink: #17323c;
+  --research-muted: #4c6670;
+  --research-line: #cbdedd;
+  --research-accent: #08737c;
+  --research-accent-hover: #075c65;
+  --research-accent-soft: #d8efeb;
+  --research-on-accent: #ffffff;
+  --research-hero: #0c2630;
+  --research-hero-ink: #f6faf8;
+  --research-hero-muted: #c3d5d7;
+  --research-highlight: #f0bc83;
+  --research-caution: #fff4ec;
+  --research-caution-ink: #654e45;
+  --research-info-ink: #075e85;
+  --research-success-ink: #176b4b;
+  --research-warning-ink: #8a4b12;
+  --research-danger-ink: #a02542;
+  --research-shadow: #163c4210;
+}
+
+[data-research-theme='night'] {
+  color-scheme: dark;
+  --research-canvas: #081c24;
+  --research-surface: #102c36;
+  --research-surface-soft: #173943;
+  --research-ink: #edf6f5;
+  --research-muted: #b8ccce;
+  --research-line: #3b6069;
+  --research-accent: #7adbd0;
+  --research-accent-hover: #a2ece1;
+  --research-accent-soft: #19454a;
+  --research-on-accent: #09242c;
+  --research-hero: #061720;
+  --research-hero-ink: #f6faf8;
+  --research-hero-muted: #c3d5d7;
+  --research-highlight: #f0bc83;
+  --research-caution: #4b322d;
+  --research-caution-ink: #ffe0cb;
+  --research-info-ink: #8bd8fb;
+  --research-success-ink: #8de5bb;
+  --research-warning-ink: #f4ce7a;
+  --research-danger-ink: #ffabc0;
+  --research-shadow: #00000033;
+}
+
+/* The hosted EP workspace remaps existing Tailwind utilities through one palette.
+   These scoped values never alter the host application's Tailwind colors. */
+.ep-workspace {
+  color: var(--research-ink);
+  --color-slate-950: var(--research-surface);
+  --color-slate-900: var(--research-surface-soft);
+  --color-slate-800: var(--research-line);
+  --color-slate-700: var(--research-line);
+  --color-slate-600: var(--research-muted);
+  --color-slate-500: var(--research-muted);
+  --color-slate-400: var(--research-muted);
+  --color-slate-300: var(--research-ink);
+  --color-slate-200: var(--research-ink);
+  --color-slate-100: var(--research-ink);
+  --color-white: var(--research-ink);
+  --color-teal-300: var(--research-accent);
+  --color-teal-200: var(--research-accent);
+  --color-teal-100: var(--research-accent);
+  --color-teal-400: var(--research-accent);
+  --color-teal-500: var(--research-accent);
+  --color-sky-100: var(--research-info-ink);
+  --color-sky-200: var(--research-info-ink);
+  --color-sky-300: var(--research-info-ink);
+  --color-emerald-100: var(--research-success-ink);
+  --color-emerald-300: var(--research-success-ink);
+  --color-emerald-400: var(--research-success-ink);
+  --color-amber-100: var(--research-warning-ink);
+  --color-amber-200: var(--research-warning-ink);
+  --color-amber-300: var(--research-warning-ink);
+  --color-rose-200: var(--research-danger-ink);
+  --color-rose-300: var(--research-danger-ink);
+  --color-rose-400: var(--research-danger-ink);
+}
+
+/* Real-time waveform and 3D canvases remain dark instruments in either theme. */
+.ep-workspace .ep-visual-surface {
+  --color-white: #f8fafc;
+  --color-slate-950: #060c18;
+  --color-slate-900: #0f172a;
+  --color-slate-800: #1e293b;
+  --color-slate-700: #334155;
+  --color-slate-500: #94a3b8;
+  --color-slate-400: #94a3b8;
+  --color-slate-300: #cbd5e1;
+  --color-slate-200: #e2e8f0;
+  --color-slate-100: #f1f5f9;
+  --color-teal-300: #5eead4;
+  --color-teal-200: #99f6e4;
+  --color-sky-200: #bae6fd;
+  color: #f1f5f9;
+}
+
+.ep-workspace .ep-intro-panel { background: var(--research-surface-soft); }
+
+.ep-workspace button:focus-visible,
+.ep-workspace a:focus-visible,
+.ep-workspace input:focus-visible,
+.ep-workspace select:focus-visible {
+  outline: 3px solid var(--research-highlight);
+  outline-offset: 2px;
+}
