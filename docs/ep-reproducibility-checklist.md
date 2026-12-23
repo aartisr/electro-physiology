@@ -4,7 +4,7 @@ This checklist describes **this repository as verified on 2026-12-23**. The olde
 
 ## Verified here
 
-- [x] Independent TanStack app and reusable `@aartisr/ep-core` and `@aartisr/ep-react` packages build with the locked corporate-registry dependency set and Node 22.22.
+- [x] Independent TanStack app and reusable `@aartisr/ep-core` and `@aartisr/ep-react` packages build with Node 22.22; the lockfile now points to public npm.
 - [x] `npm test`, `npm run typecheck`, and `NITRO_PRESET=vercel npm run build` pass locally.
 - [x] `npm run benchmark:ep-emidec` processes all 100 locally available EMIDEC training masks. Per-case data stays Git-ignored. The generated summary matches the historical source artifact byte for byte.
 - [x] `npm run benchmark:ep-ptbxl` processes the local PTB-XL/PTB-XL+ releases. Both releases passed their provider SHA-256 manifests. Aggregate results match the historical source artifact byte for byte.
@@ -13,10 +13,10 @@ This checklist describes **this repository as verified on 2026-12-23**. The olde
 
 ## Required before a software paper
 
-- [ ] Independently reproduce from a fresh clone using the corporate registry and locally authorized datasets; archive the exact command log, runtime versions, dataset hashes, and generated artifact hashes.
+- [ ] Independently reproduce from a fresh clone using public npm and locally authorized datasets; archive the exact command log, runtime versions, dataset hashes, and generated artifact hashes.
 - [ ] Create a current repository-specific software paper, citation metadata, contributor guide, user tutorial, and versioned API documentation. The inherited manuscript still describes biodigital-cmr.
 - [ ] Get an independent researcher to install and run the package and record issues and fixes.
-- [ ] Check the intended journal's current repository-access, license, public-history, and review requirements. [JOSS currently requires openly browsable source and issue tracking and a public development history](https://joss.readthedocs.io/en/latest/submitting.html); a private corporate-only workflow does not yet satisfy that route.
+- [ ] Check the intended journal's current repository-access, license, public-history, and review requirements. [JOSS currently requires openly browsable source and issue tracking and a public development history](https://joss.readthedocs.io/en/latest/submitting.html); a public dependency lockfile alone does not establish those requirements.
 
 ## Required before a mechanistic or clinical paper
 

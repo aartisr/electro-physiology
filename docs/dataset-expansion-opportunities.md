@@ -2,7 +2,7 @@
 
 The [research data source catalog](research-data-source-catalog.md) is the complete source index, including datasets already held locally and provider citation/access details. This file prioritizes future acquisitions.
 
-Research scan: 2026-12-23. MUSIC's small metadata and codebook are now local; its waveforms and all other candidate sources below remain undownloaded. Keep source files under ignored `data/`, record provider version, license and SHA-256 manifest, and publish only outputs allowed by the source terms. No new npm dependency is needed to assess these datasets; any later dependency install must use the corporate registry.
+Research scan: 2026-12-23. MUSIC's small metadata and codebook are now local; its waveforms and all other candidate sources below remain undownloaded. Keep source files under ignored `data/`, record provider version, license and SHA-256 manifest, and publish only outputs allowed by the source terms. No new npm dependency is needed to assess these datasets; later dependency installs use public npm.
 
 | Priority | Dataset and access | What it adds | Essential limitation |
 | --- | --- | --- | --- |

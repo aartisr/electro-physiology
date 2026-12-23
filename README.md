@@ -4,7 +4,8 @@ An independent [TanStack Start](https://tanstack.com/start/latest) research app 
 
 ## Local development
 
-Use Node 22.22 or newer within the 22.x line. The project `.npmrc` directs all dependency installation, including the `@aartisr` workspace scope, to the corporate npm registry. Keep registry credentials in your user/CI/Vercel configuration; no token is committed here.
+Use Node 22.22 or newer within the 22.x line. The project `.npmrc` uses the public npm registry. The three `@aartisr` packages are local workspaces in this repository; they do not need to be published for this app to build.
+The root package's `"private": true` prevents accidental publication of the app as an npm package; it does not limit the visibility of the Vercel site or Git repository.
 
 ```sh
 nvm use
@@ -33,6 +34,8 @@ For a small, local-only walkthrough, `npm run research:music-audit` audits the a
 
 ## Deploy to Vercel
 
-Import this repository as a Vercel project. The committed `vercel.json` selects the TanStack Start framework preset. Nitro builds the server for Vercel Functions. Set the project root to the repository root, the Node version to 22.x, and use the standard `npm run build` command. Vercel's build environment must be able to reach and authenticate to the corporate npm registry; configure its credentials in Vercel project settings.
+Import this repository as a Vercel project. The committed `vercel.json` selects the TanStack Start framework preset. Nitro builds the server for Vercel Functions. Set the project root to the repository root, the Node version to 22.x, and use the standard `npm run build` command. Dependencies install from the public npm registry; no package registry credentials are needed. Raw datasets remain in Git-ignored `data/` and are not required for the deployment. The committed `public/research/ptbxl-records.json` is a minimized, record-level research artifact served by the site.
+
+Run `npm ci`, `npm run verify:public-deploy`, `npm test`, `npm run typecheck`, and `NITRO_PRESET=vercel npm run build` before release. The build runs the public-dependency check automatically. See [deployment checks and data scope](docs/vercel-deployment.md).
 
 The application has its own package manifests, source tree, configuration, and Git repository. It has no runtime or build dependency on another local project. See [the extraction plan](docs/electrophysiology-extraction-plan.md) and [implementation progress](docs/implementation-progress.md).

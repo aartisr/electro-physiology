@@ -38,7 +38,7 @@ The EP React package imports the shared stylesheet, maps its existing Tailwind n
 
 ## Use from another repo
 
-Publish `@aartisr/research-theme` and `@aartisr/ep-react` as immutable versions to the corporate registry after the package-release gate. Install them only from that registry. A host with an existing light/dark setting can map its current selection directly:
+The standalone app consumes `@aartisr/research-theme` and `@aartisr/ep-react` from local workspaces. Other repositories can consume versioned package tarballs built from a recorded source commit, as BD-CMR does. A host with an existing light/dark setting can map its current selection directly:
 
 ```tsx
 import '@aartisr/research-theme/styles.css'
@@ -58,7 +58,7 @@ For a branded theme, set `data-research-theme="host"` and define the semantic va
 
 ## Checks and remaining work
 
-- The palette contract test checks ink, muted text and action foregrounds against their surfaces at ≥4.5:1 in both built-in themes. TypeScript, package build, app build and current tests must pass through the corporate-registry lockfile.
+- The palette contract test checks ink, muted text and action foregrounds against their surfaces at ≥4.5:1 in both built-in themes. TypeScript, package build, app build and current tests must pass with the public npm lockfile.
 - Inspect Paper and Night on all routes at desktop and narrow widths, with keyboard focus, 200% zoom, reduced motion and a screen reader. Pay special attention to the dense EP lab; waveform/3D imagery and some data-specific colors intentionally remain local rather than semantic theme tokens.
 - Audit every remaining hard-coded research-page color. Convert any color that communicates layout or state into a semantic token; retain data/clinical status hues only when a text label carries the same meaning. Validate custom host palettes with the same contrast checks before release.
 - When BD-CMR exposes a theme selector, test its selected theme in both modes and confirm the EP workspace inherits it without altering unrelated BD-CMR components. The current consumer build uses Night mode.

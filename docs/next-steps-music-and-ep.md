@@ -7,7 +7,7 @@
 - Downloaded only the open [MUSIC 1.0.1](https://physionet.org/content/music-sudden-cardiac-death/1.0.1/) `subject-info.csv` and two codebooks into Git-ignored `data/music/1.0.1/`; no 90 GB Holter/high-resolution ECG release was downloaded. MUSIC is licensed ODbL 1.0. The local 10-patient pilot manifest remains ignored.
 - Extended `scripts/audit-music-metadata.py` to generate the aggregate-only [MUSIC feasibility artifact](artifacts/music-metadata-feasibility.json) with source SHA-256, required-field checks, cause/exit-code reconciliation, baseline completeness, median baseline measurements, and exploratory QRS/LVEF strata. The artifact contains no patient IDs and is safe for the public aggregate route under the stated source attribution.
 - Added `/music`, a patient-centered research route displaying the **observed cohort flow and counts** and a browser-only local import of the ten MUSIC pilot cases. The local file is read in the browser; no person-level MUSIC file is bundled with the site or uploaded.
-- Connected navigation from ECG/MRI/simulation views and added tests for outcome-code interpretation and public aggregate consistency. Corporate npm configuration and Vercel preset remain in place; no new dependency was installed.
+- Connected navigation from ECG/MRI/simulation views and added tests for outcome-code interpretation and public aggregate consistency. The Vercel preset remains in place; no new dependency was installed.
 
 ## What the data say, exactly
 
@@ -49,8 +49,8 @@ Secure authorized patient-level LGE-CMR, measured ECG/EGM, clinical covariates, 
 ### Engineering and release gates
 
 - Keep `packages/core` and `packages/react` generic and independent of biodigital-cmr. Provide versioned input/output contracts and adapters for MUSIC, PTB-XL and EMIDEC; do not put dataset-specific clinical interpretations into the EP engine.
-- Finish the biodigital-cmr consumer cutover to a released immutable EP package, then test existing dashboard behavior. The repos build independently today, but biodigital-cmr still contains and uses duplicate EP code.
-- Maintain the corporate `.npmrc` for **all dependency installation**. Confirm a clean `npm ci` and Vercel build on the intended corporate network. The local Vercel preset build passes; a live deployment has not occurred.
+- Keep the biodigital-cmr consumer on its pinned EP package tarballs and test existing dashboard behavior when updating them. The two repositories build independently.
+- Maintain the public npm lockfile. Confirm a clean `npm ci` and Vercel build without registry credentials. A live deployment has not occurred.
 - Keep raw datasets, MUSIC person-level metadata, local pilot manifests and EMIDEC case CSVs Git-ignored. Expose only attributed, minimized aggregate data in the deployed app. Add a public artifact manifest with source hashes, schema versions and reproduction commands for each result.
 - Perform browser accessibility, small-screen and local-import checks when browser tooling is available; prior automated build/HTTP checks do not establish visual usability.
 

@@ -52,7 +52,7 @@ The desired ownership rule is about **domain implementation**: EP algorithms, re
 - The EP viewport uses deep Three.js imports and WebGL. Check the bundled exports/types, tree shaking, server-side import safety for TanStack Start, and a no-WebGL fallback. Keeping it lazy in BD-CMR is necessary to preserve dashboard load cost.
 - Schema identifiers such as `bdcmr-ep-substrate/v1`, `bdcmr-ep-artifact/v1`, `bdcmr-ep-paired-comparison/v1`, and benchmark `v1`/`v2` are persisted compatibility contracts. Treat them as legacy data formats. A new brand can introduce a versioned `ep-*` schema with readers for old exports; do not rename a schema string in place.
 - The EP UI currently runs Monte Carlo, Sobol, and PDE work synchronously in a click handler. Before expanding research workloads, move heavy work to a worker or server job with progress and cancellation. This is an enhancement after behavioral parity, not a reason to change benchmark values during extraction.
-- No `node_modules` directory is present in BD-CMR, so this review did not rerun its tests or build. The existing research progress document reports prior passes; capture a fresh baseline on a machine with the corporate registry before moving code.
+- At the original baseline review, no `node_modules` directory was present in BD-CMR, so its tests and build were not rerun then. Later consumer verification is recorded in [implementation progress](implementation-progress.md).
 
 ## 2. Target architecture and dependency direction
 
@@ -68,21 +68,21 @@ electro-physiology Git repository
                          ▼
 biodigital-cmr Git repository
   BD-CMR patient and pacing adapters, navigation, personas, safety copy
-  imports EP packages by published version in package.json/lockfile
+  imports EP packages from pinned, versioned tarballs in package.json/lockfile
 ```
 
-Suggested package split: a DOM-free `@<approved-scope>/ep-core` and a React/Three.js `@<approved-scope>/ep-react`. The standalone app consumes these packages through its **own** workspace during development; release checks install the produced tarballs into a clean temporary consumer. BD-CMR consumes immutable published versions, never `file:`, `link:`, `workspace:`, relative paths, Git branch URLs, or the standalone site's runtime API. Use named subpath exports and generated `.d.ts` files; keep React and React DOM as UI peer dependencies. Publish source maps and license/attribution files as appropriate, but exclude raw datasets, credentials, and local benchmark outputs.
+Package split: a DOM-free `@aartisr/ep-core` and a React/Three.js `@aartisr/ep-react`, alongside `@aartisr/research-theme`. The standalone app consumes these packages through its **own** workspace. BD-CMR consumes immutable tarballs pinned to a source commit in its repository, with hashes for verification. Neither app imports EP source through a sibling path or loads the standalone site's runtime API. Use named subpath exports and generated `.d.ts` files; keep React and React DOM as UI peer dependencies. Package artifacts exclude raw datasets, credentials, and local benchmark outputs.
 
-Choose the registry/access model before publishing. Local installation uses the configured **corporate npm registry**. If packages are private, both BD-CMR CI and Vercel builds need read credentials with narrowly scoped access; do not commit tokens or a machine-specific registry URL. If public release is approved, publish from CI to the chosen registry and test consumption from that registry in a clean environment. The registry location is a deployment contract, not an import path. Keep the package version independent of both applications' versions.
+The standalone app installs third-party dependencies from public npm and its own packages from local workspaces. BD-CMR pins built EP tarballs and can update them independently. No EP package publication is required for either deployment. Keep the package version independent of both applications' versions.
 
-Keep the existing TanStack Start app at the destination root or deliberately move it to `app/` in one commit; either way configure Vercel's root/build for npm workspaces, Node >=22.12, Nitro, and the `tanstack-start` preset. Establish a committed lockfile using the corporate registry while checking that `resolved` URLs are usable in both local CI and Vercel. Add a local `npm ci` and production `npm run build` gate. The current scaffold has no lockfile or installed packages yet, so Vercel readiness is configuration-level only until this gate passes.
+Keep the TanStack Start app at the repository root with npm workspaces, Node 22.22, Nitro, and the `tanstack-start` preset. The committed lockfile resolves third-party packages from public npm. Require clean `npm ci` and production `npm run build` checks before deployment.
 
 ## 3. Execution sequence and acceptance gates
 
 ### Phase 0 — Record parity baseline
 
 1. Record source commit SHA, dataset versions and hashes, Node/npm versions, package lock, benchmark seeds, and current public exports.
-2. On a machine with corporate registry access, run BD-CMR `npm ci`, `npm test`, `npm run lint`, `npm run build`, and the EP-specific tests. Save pass/fail results, not just the historical progress claims. Do not require external openCARP or PTB-XL data for ordinary CI.
+2. Run BD-CMR `npm ci`, `npm test`, `npm run lint`, `npm run build`, and the EP-specific tests. Save pass/fail results, not just historical progress claims. Do not require external openCARP or PTB-XL data for ordinary CI.
 3. Capture comparable UI evidence for EP mapping, preset switching, patient adapter, S1/S2 pacing, lesion/Bio-Mesh toggles, signal strip, JSON/CSV export, low-WebGL fallback, and the monitoring micro-ECG. Record bundle size and lazy-load behavior.
 4. Freeze representative numerical fixtures: preset TAT, metrics, deterministic seeded sensitivity outputs, exported JSON/CSV fields, and a synthetic NIfTI-to-AHA projection. Keep numeric tolerances explicit.
 

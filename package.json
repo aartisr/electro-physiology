@@ -9,7 +9,9 @@
   },
   "scripts": {
     "dev": "npm run build:packages && vite dev",
+    "prebuild": "node scripts/verify-public-deploy.mjs",
     "build": "npm run build:packages && vite build",
+    "verify:public-deploy": "node scripts/verify-public-deploy.mjs",
     "build:packages": "npm run build -w @aartisr/research-theme && npm run build -w @aartisr/ep-core && npm run build -w @aartisr/ep-react",
     "preview": "vite preview",
     "start": "node .output/server/index.mjs",
