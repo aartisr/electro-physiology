@@ -80,3 +80,7 @@ The next defensible steps are to resolve MUSIC event-time and censoring definiti
 ## Attribution and license
 
 Code is [Apache 2.0](LICENSE). Source data retain their own terms: [PTB-XL](https://physionet.org/content/ptb-xl/1.0.3/), [PTB-XL+](https://physionet.org/content/ptb-xl-plus/1.0.1/), [MUSIC](https://physionet.org/content/music-sudden-cardiac-death/1.0.1/), and [EMIDEC](https://www.emidec.com/dataset). Cite the dataset versions and their original publications when using their data or derived results. The [source catalog](docs/research-data-source-catalog.md) records access and citation details.
+
+## Author
+
+[Aaarti Sri Ravikumar](https://ai-aarti.com)
