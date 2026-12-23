@@ -193,3 +193,8 @@ This log tracks implementation against [the extraction plan](electrophysiology-e
 - Vercel cloned commit `3e7a952` and installed 148 packages successfully, then stopped in `prebuild` because the registry check expected the runtime `.npmrc` to match the committed file exactly. This was a false failure after installation, not a package resolution failure.
 - The prebuild check now verifies all HTTPS lockfile URLs and the three local workspace links without reading `.npmrc`. The checked-in file still selects public npm.
 - Commit `b072018` passed Vercel deployment. The public site returned HTTP 200 for `/`, `/journey`, `/music`, `/emidec`, `/lab`, and the PTB-XL records artifact. This confirms server delivery of those routes, not browser interaction, accessibility, or clinical validity.
+
+## 2026-12-23 — Tagged package release
+
+- Created the `v0.1.0` tag at `31eed1d01f9ca1fdf112b28fecab525241d57d05` and attached the compiled core, React and research-theme npm archives to a GitHub release. Repacking that source produced byte-identical archives to those already vendored in BD-CMR; downloading the release assets confirmed the same three SHA-256 hashes.
+- BD-CMR now records `v0.1.0` and the tag commit in its vendor manifest, with no upstream Git URL in its package declarations or vendor metadata. Its release-integrity check, TypeScript check and 147 automated tests pass. No source import, Git dependency, registry publication or website runtime dependency is involved.

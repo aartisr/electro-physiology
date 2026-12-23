@@ -15,7 +15,7 @@ npm run dev
 
 Open <http://localhost:3000> for the real PTB-XL patient-record explorer. Begin at `/journey` for the [guided research story](docs/research-user-journey.md) connecting the separate evidence sources and their limits. `/music` shows the source-audited MUSIC heart-failure cohort and can read the ignored ten-case manifest locally in the browser; `/emidec` reads your generated MRI case CSV locally. The simulation lab is optional. Run `npm test`, `npm run typecheck`, and `npm run build` before deploying. The first `dev` or `build` run generates `src/routeTree.gen.ts` from the files in `src/routes`.
 
-The root npm workspace builds the theme, core and React packages before the app. Package consumers import `@aartisr/ep-core` for calculations, `@aartisr/ep-react` plus `@aartisr/ep-react/styles.css` for the lab, and `@aartisr/research-theme/styles.css` for a shared host-controlled palette. See the [five-site theme review and host integration contract](docs/research-theme-system.md). These names are provisional until a registry scope is confirmed; no package has been published.
+The root npm workspace builds the theme, core and React packages before the app. Package consumers import `@aartisr/ep-core` for calculations, `@aartisr/ep-react` plus `@aartisr/ep-react/styles.css` for the lab, and `@aartisr/research-theme/styles.css` for a shared host-controlled palette. See the [five-site theme review and host integration contract](docs/research-theme-system.md). Version `v0.1.0` is available as three compiled archives in the [GitHub release](https://github.com/aartisr/electro-physiology/releases/tag/v0.1.0); no npm registry publication is required. Host projects can vendor those exact archives and pin their hashes.
 
 ## Research inputs
 
