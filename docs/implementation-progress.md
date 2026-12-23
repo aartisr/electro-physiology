@@ -191,4 +191,5 @@ This log tracks implementation against [the extraction plan](electrophysiology-e
 ## 2026-12-23 — Vercel install feedback
 
 - Vercel cloned commit `3e7a952` and installed 148 packages successfully, then stopped in `prebuild` because the registry check expected the runtime `.npmrc` to match the committed file exactly. This was a false failure after installation, not a package resolution failure.
-- The prebuild check now verifies all HTTPS lockfile URLs and the three local workspace links without reading `.npmrc`. The checked-in file still selects public npm. A new Vercel run is required to confirm the full build and routes.
+- The prebuild check now verifies all HTTPS lockfile URLs and the three local workspace links without reading `.npmrc`. The checked-in file still selects public npm.
+- Commit `b072018` passed Vercel deployment. The public site returned HTTP 200 for `/`, `/journey`, `/music`, `/emidec`, `/lab`, and the PTB-XL records artifact. This confirms server delivery of those routes, not browser interaction, accessibility, or clinical validity.
