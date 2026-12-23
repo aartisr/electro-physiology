@@ -54,11 +54,11 @@ export function EpPanel({ selectedTheme }: { selectedTheme: 'light' | 'dark' }) 
 
 For a branded theme, set `data-research-theme="host"` and define the semantic variables on that wrapper. The host's selected values remain the source of truth. A theme change updates the embedded EP view through CSS inheritance without restarting simulations or changing research data.
 
-**biodigital-cmr status:** its current app shell is dark and still uses duplicate local EP code; it does not yet consume the released package or expose a reusable light/dark selection. During the planned consumer cutover, place the packaged `EpLabWorkspace` in the host-selected wrapper above. Do not create a relative filesystem dependency between repositories. The same adapter works for a future `biodigital-cme` repo if that is the intended host.
+**biodigital-cmr status (2026-12-23):** its dark app shell now consumes pinned `@aartisr/ep-core`, `@aartisr/ep-react`, and `@aartisr/research-theme` package tarballs from its own `vendor/` directory. It passes `theme="night"` to the EP workspace. The host does not yet expose a light/dark selection; when it does, pass its selected mode to the workspace. The same package contract can be used by a future `biodigital-cme` host.
 
 ## Checks and remaining work
 
 - The palette contract test checks ink, muted text and action foregrounds against their surfaces at ≥4.5:1 in both built-in themes. TypeScript, package build, app build and current tests must pass through the corporate-registry lockfile.
 - Inspect Paper and Night on all routes at desktop and narrow widths, with keyboard focus, 200% zoom, reduced motion and a screen reader. Pay special attention to the dense EP lab; waveform/3D imagery and some data-specific colors intentionally remain local rather than semantic theme tokens.
 - Audit every remaining hard-coded research-page color. Convert any color that communicates layout or state into a semantic token; retain data/clinical status hues only when a text label carries the same meaning. Validate custom host palettes with the same contrast checks before release.
-- After the BD-CMR package cutover, test its actual selected theme in both modes and confirm the EP workspace inherits it without altering unrelated BD-CMR components. A local package build alone does not establish that consumer integration.
+- When BD-CMR exposes a theme selector, test its selected theme in both modes and confirm the EP workspace inherits it without altering unrelated BD-CMR components. The current consumer build uses Night mode.

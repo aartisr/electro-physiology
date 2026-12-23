@@ -174,3 +174,10 @@ This log tracks implementation against [the extraction plan](electrophysiology-e
 - The guided result now pairs last modeled arrival time with the percentage of conducting cells reached and warns when lost reach could make timing look shorter. The virtual signal strip mounts only in detailed mode.
 - Replaced the advanced detector's “confidence” badge with “Model heuristic” so its internal band is not mistaken for calibrated clinical confidence.
 - Verification: all 35 automated tests and TypeScript checks pass; the Vercel preset build passes. A local Vercel preview returned HTTP 200 for `/lab?journey=next` with the new explanation, boundary and MUSIC case link. Manual visual, touch and screen-reader review remains open.
+
+## 2026-12-23 — Independent BD-CMR consumer cutover
+
+- Built the EP core, React workspace and research theme packages from commit `9b4467170a01059f0576617c69dedb9862030b68`. BD-CMR now pins the three compiled package tarballs in its own `vendor/` directory, with a source commit and SHA-256 manifest. No package registry publication or sibling checkout is required.
+- Replaced BD-CMR's copied EP engine and UI with package imports, retained thin compatibility exports, and kept its patient mapping and simulation notice in the host. The monitoring ECG canvas also comes from the React package. Removed duplicate EP research CLI scripts and archived research copies from BD-CMR; this repository remains their canonical home.
+- BD-CMR's third-party dependencies still install through the corporate JFrog mirror. Its Vercel install script requires a read-only `JFROG_NPM_TOKEN` build secret, verifies the tarballs and uses a temporary npm configuration. The token is not bundled or committed. A live Vercel install has not been observed.
+- BD-CMR verification: tarball hashes, TypeScript/lint, 147 automated tests, clean npm install and production Vite build passed. Browser visual, keyboard and WebGL fallback checks remain open. See BD-CMR `docs/electrophysiology-consumer.md` for the consumer contract and upgrade steps.
